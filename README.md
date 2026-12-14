@@ -29,7 +29,7 @@ Docker, без интернета и регистрации.
 | **Документация** | [xls21c.online/docs-site](https://xls21c.online/docs-site/) |
 | **Сайт проекта** | [xls21c.online](https://xls21c.online) — тарифы, локальные версии |
 
-В релизе `v1.0.6`: `convplat-free-linux+windows-1.0.6.zip` (76,7 МБ) — Free для Linux и Windows,
+В релизе `v1.0.7`: `convplat-free-linux+windows-1.0.7.zip` (76,8 МБ) — Free для Linux и Windows,
 плюс `SHA256SUMS` для проверки целостности.
 
 ---
@@ -203,7 +203,7 @@ unzip -o result.zip -d out
 
 ```powershell
 # 1. Скачать и распаковать
-Invoke-WebRequest -Uri https://github.com/kadrjob/excel-converter-free/releases/latest/download/convplat-free-linux+windows-1.0.6.zip -OutFile free.zip
+Invoke-WebRequest -Uri https://github.com/kadrjob/excel-converter-free/releases/latest/download/convplat-free-linux+windows-1.0.7.zip -OutFile free.zip
 Expand-Archive -Path free.zip -DestinationPath convplat-free
 
 # 2. Первичная настройка и запуск
@@ -215,7 +215,7 @@ cd convplat-free
 ### Linux
 
 ```bash
-unzip convplat-free-linux+windows-1.0.6.zip -d convplat-free
+unzip convplat-free-linux+windows-1.0.7.zip -d convplat-free
 cd convplat-free
 ./setup.sh
 ./bin/linux/convplat-free
@@ -249,7 +249,7 @@ curl -s http://localhost:11878/health | head -c 200
 
 ```bash
 sha256sum -c SHA256SUMS            # Linux
-Get-FileHash .\convplat-free-linux+windows-1.0.6.zip -Algorithm SHA256   # Windows PowerShell
+Get-FileHash .\convplat-free-linux+windows-1.0.7.zip -Algorithm SHA256   # Windows PowerShell
 ```
 
 ---
