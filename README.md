@@ -3,7 +3,7 @@
     <img src="https://infostart.ru/bitrix/templates/sandbox_empty/assets/tpl/abo/img/logo.svg" alt="Инфостарт" height="40">
   </a>
   <br>
-  <a href="https://infostart.ru/1c/articles/2866734/"><b>Статья на Инфостарте: «Платформа конвертации»</b></a>
+  <a href="https://infostart.ru/1c/articles/2881626/"><b>Статья на Инфостарте: «Платформа конвертации»</b></a>
 </p>
 
 # Платформа конвертации — конвертер Excel и CSV в 1С, JSON и таблицу значений
@@ -436,4 +436,4 @@ Free распространяется **бесплатно и без огран�
 - Демо: [xls21c.online/demo](https://xls21c.online/demo)
 - Почта: support@xls21c.online
 - GitHub: [github.com/kadrjob/excel-converter-free](https://github.com/kadrjob/excel-converter-free)
-- Публикация на Инфостарте: [«Платформа конвертации»](https://infostart.ru/1c/articles/2866734/)
+- Публикация на Инфостарте: [«Платформа конвертации»](https://infostart.ru/1c/articles/2881626/)
