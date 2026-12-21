@@ -29,8 +29,9 @@ Docker, без интернета и регистрации.
 | **Документация** | [xls21c.online/docs-site](https://xls21c.online/docs-site/) |
 | **Сайт проекта** | [xls21c.online](https://xls21c.online) — тарифы, локальные версии |
 
-В релизе `v1.0.7`: `convplat-free-linux+windows-1.0.7.zip` (76,8 МБ) — Free для Linux и Windows,
-плюс `SHA256SUMS` для проверки целостности.
+В релизе `v1.0.7`: `convplat-free-linux+windows-1.0.7.zip` (85,2 МБ) — Free для Linux и Windows,
+плюс `SHA256SUMS` для проверки целостности. В сборку входит диагностический инструмент
+`convplat-diag` (Linux и Windows): проверяет окружение, настройки и журналы и формирует отчёт.
 
 ---
 
@@ -261,13 +262,16 @@ convplat-free/
 ├── bin/
 │   ├── linux/
 │   │   ├── convplat-free            # сервис
+│   │   ├── convplat-diag            # диагностика: отчёт о конфигурации и журналах
 │   │   └── libconvplat_core.so      # ядро конвертации
 │   └── windows/
 │       ├── convplat-free.exe
+│       ├── convplat-diag.exe
 │       └── convplat_core.dll
 ├── config.yaml                      # порт, каталоги, лимиты, форматы по умолчанию
-├── config/                          # настройки ядра: шаблоны дат и чисел
+├── config/                          # настройки ядра: шаблоны дат и чисел, эталон диагностики
 ├── docker/                          # Dockerfile и docker-compose.yml
+├── tools/                           # запускалки диагностики: diag.sh / diag.cmd
 ├── setup.sh / setup.cmd             # первичная настройка
 ├── examples/1c/                     # готовая внешняя обработка для 1С
 │   ├── ExcelConverterPlatform.epf
