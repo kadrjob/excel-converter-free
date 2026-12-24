@@ -29,9 +29,12 @@ Docker, без интернета и регистрации.
 | **Документация** | [xls21c.online/docs-site](https://xls21c.online/docs-site/) |
 | **Сайт проекта** | [xls21c.online](https://xls21c.online) — тарифы, локальные версии |
 
-В релизе `v1.0.7`: `convplat-free-linux+windows-1.0.7.zip` (85,2 МБ) — Free для Linux и Windows,
-плюс `SHA256SUMS` для проверки целостности. В сборку входит диагностический инструмент
-`convplat-diag` (Linux и Windows): проверяет окружение, настройки и журналы и формирует отчёт.
+В релизе `v1.0.9`: `convplat-free-linux+windows-1.0.9.zip` (85,4 МБ) - Free для Linux и Windows,
+плюс `SHA256SUMS` для проверки целостности. Free можно поставить как службу: на Linux - systemd,
+на Windows - служба Windows (автозапуск при старте системы), а для ручного управления есть
+`start.sh` / `stop.sh` / `status.sh` и `start.cmd` / `stop.cmd` / `status.cmd`. В сборку входит
+диагностический инструмент `convplat-diag` (Linux и Windows): проверяет окружение, настройки
+и журналы и формирует отчёт.
 
 ---
 
@@ -204,7 +207,7 @@ unzip -o result.zip -d out
 
 ```powershell
 # 1. Скачать и распаковать
-Invoke-WebRequest -Uri https://github.com/kadrjob/excel-converter-free/releases/latest/download/convplat-free-linux+windows-1.0.7.zip -OutFile free.zip
+Invoke-WebRequest -Uri https://github.com/kadrjob/excel-converter-free/releases/latest/download/convplat-free-linux+windows-1.0.9.zip -OutFile free.zip
 Expand-Archive -Path free.zip -DestinationPath convplat-free
 
 # 2. Первичная настройка и запуск
@@ -216,7 +219,7 @@ cd convplat-free
 ### Linux
 
 ```bash
-unzip convplat-free-linux+windows-1.0.7.zip -d convplat-free
+unzip convplat-free-linux+windows-1.0.9.zip -d convplat-free
 cd convplat-free
 ./setup.sh
 ./bin/linux/convplat-free
@@ -232,6 +235,11 @@ cd convplat-free
 docker compose -f docker/docker-compose.yml up -d --build
 # сервис на http://localhost:11878 (порт меняется через GATEWAY_PORT)
 ```
+
+
+При первичной настройке `setup` спросит, установить ли службу: ответ `y` включает автозапуск
+(systemd на Linux или служба Windows). Для ручного управления используйте `start`, `stop` и
+`status` (`start.sh`/`stop.sh`/`status.sh` на Linux и `start.cmd`/`stop.cmd`/`status.cmd` на Windows).
 
 ### Проверка
 
@@ -250,7 +258,7 @@ curl -s http://localhost:11878/health | head -c 200
 
 ```bash
 sha256sum -c SHA256SUMS            # Linux
-Get-FileHash .\convplat-free-linux+windows-1.0.7.zip -Algorithm SHA256   # Windows PowerShell
+Get-FileHash .\convplat-free-linux+windows-1.0.9.zip -Algorithm SHA256   # Windows PowerShell
 ```
 
 ---
@@ -272,16 +280,22 @@ convplat-free/
 ├── config/                          # настройки ядра: шаблоны дат и чисел, эталон диагностики
 ├── docker/                          # Dockerfile и docker-compose.yml
 ├── tools/                           # запускалки диагностики: diag.sh / diag.cmd
-├── setup.sh / setup.cmd             # первичная настройка
+├── setup.sh / setup.cmd             # первичная настройка (может установить службу)
+├── start.sh / stop.sh / status.sh   # ручное управление Free на Linux
+├── start.cmd / stop.cmd / status.cmd # ручное управление Free на Windows
+├── service/                         # установка службы: systemd и служба Windows
 ├── examples/1c/                     # готовая внешняя обработка для 1С
 │   ├── ExcelConverterPlatform.epf
 │   └── README.txt
-├── LICENSE.md                       # лицензия Free-редакции
-├── THIRD-PARTY-NOTICES.md           # лицензии сторонних компонентов
 ├── file_data/                       # рабочий каталог загруженных файлов
 ├── logs/
 └── VERSION
 ```
+
+---
+
+Лицензия Free-редакции и уведомления сторонних компонентов: `LICENSE.md` и
+`THIRD-PARTY-NOTICES.md` в [репозитории](https://github.com/kadrjob/excel-converter-free).
 
 ---
 
